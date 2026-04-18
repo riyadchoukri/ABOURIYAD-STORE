@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOURIYAD STORE • Smartphones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #000;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between py-5">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-black rounded-3xl flex items-center justify-center text-white text-3xl">📱</div>
+                    <div>
+                        <span class="text-2xl font-bold tracking-tight">ABOURIYAD</span>
+                        <span class="text-2xl font-bold tracking-tight text-blue-600">STORE</span>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInput" 
+                               class="w-full bg-zinc-100 border border-zinc-200 rounded-3xl py-3 px-6 pl-14 focus:outline-none focus:border-blue-600 transition-colors"
+                               placeholder="Search phones, accessories...">
+                        <i class="fa-solid fa-magnifying-glass absolute left-6 top-3.5 text-zinc-400"></i>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex items-center gap-8 text-sm font-medium">
+                    <a href="#" class="nav-link hidden md:block">Phones</a>
+                    <a href="#" class="nav-link hidden md:block">Accessories</a>
+                    <a href="#" class="nav-link hidden md:block">Deals</a>
+                    <a href="#" class="nav-link hidden md:block">Support</a>
+                    
+                    <div class="flex items-center gap-6">
+                        <button onclick="toggleCart()" class="relative hover:text-blue-600 transition-colors">
+                            <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                            <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                        </button>
+                        <button class="hover:text-blue-600 transition-colors">
+                            <i class="fa-solid fa-user text-2xl"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-2xl">
+                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
+                    WELCOME TO<br>ABOURIYAD STORE
+                </h1>
+                <p class="text-xl mb-8 text-zinc-200">
+                    Premium smartphones, latest models & accessories at the best prices.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="document.getElementById('products').scrollIntoView({ behavior: 'smooth' })" 
+                            class="bg-white text-black px-10 py-4 rounded-3xl font-semibold hover:bg-blue-600 hover:text-white transition-all flex items-center gap-3">
+                        Shop Now <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section id="products" class="py-20 bg-zinc-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold tracking-tight">Featured Smartphones</h2>
+                    <p class="text-zinc-600 mt-2">Best selling phones at Abouriyad Store</p>
+                </div>
+                <button onclick="showAll()" class="text-blue-600 font-medium flex items-center gap-2 hover:gap-3 transition-all">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL DEALS -->
+    <section id="deals" class="py-20 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-4">Special Offers</h2>
+            <p class="text-center text-zinc-400 mb-12">Limited time deals at Abouriyad Store</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Deals content same as before -->
+                <div class="bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-red-500 to-orange-500 p-8 text-center">
+                        <span class="px-4 py-1 bg-white text-black rounded-full text-sm font-bold">HOT DEAL</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold">iPhone 16 Pro Max</h3>
+                        <p class="text-4xl font-bold mt-2">$1,099 <span class="text-lg line-through text-zinc-500">$1,199</span></p>
+                        <button onclick="addToCart(phones[0])" class="mt-8 w-full bg-white text-black py-4 rounded-2xl font-semibold hover:bg-blue-600 hover:text-white transition-all">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="bg-gradient-to-br from-blue-500 to-cyan-500 p-8 text-center">
+                        <span class="px-4 py-1 bg-white text-black rounded-full text-sm font-bold">-25%</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold">Samsung Galaxy S25 Ultra</h3>
+                        <p class="text-4xl font-bold mt-2">$1,249 <span class="text-lg line-through text-zinc-500">$1,599</span></p>
+                        <button onclick="addToCart(phones[1])" class="mt-8 w-full bg-white text-black py-4 rounded-2xl font-semibold hover:bg-blue-600 hover:text-white transition-all">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-900 text-zinc-400 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-10">
+                <div>
+                    <div class="flex items-center gap-3 text-white mb-6">
+                        <div class="w-9 h-9 bg-white rounded-3xl flex items-center justify-center text-black text-3xl">📱</div>
+                        <span class="text-2xl font-bold tracking-tight text-white">ABOURIYAD STORE</span>
+                    </div>
+                    <p class="text-sm">Your trusted store for premium smartphones.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Shop</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Latest Phones</a></li>
+                        <li><a href="#" class="hover:text-white">Accessories</a></li>
+                        <li><a href="#" class="hover:text-white">Deals</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white">Track Order</a></li>
+                        <li><a href="#" class="hover:text-white">Warranty</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Location</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+                    <div class="flex gap-5 text-2xl">
+                        <i class="fa-brands fa-instagram hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-whatsapp hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-facebook hover:text-white cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-zinc-800 mt-16 pt-8 text-center text-xs">
+                © 2026 ABOURIYAD STORE. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART MODAL -->
+    <div id="cartModal" class="hidden fixed inset-0 bg-black/70 z-[100] flex items-end md:items-center justify-center">
+        <div class="bg-white w-full max-w-lg md:rounded-3xl overflow-hidden">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h3 class="text-2xl font-bold">Your Cart (<span id="modalCartCount">0</span>)</h3>
+                <button onclick="toggleCart()" class="text-3xl leading-none">×</button>
+            </div>
+            
+            <div id="cartItems" class="p-6 max-h-[60vh] overflow-auto"></div>
+            
+            <div class="p-6 border-t">
+                <div class="flex justify-between text-lg mb-6">
+                    <span class="font-medium">Total</span>
+                    <span id="cartTotal" class="font-bold">$0</span>
+                </div>
+                <button class="w-full bg-black text-white py-5 rounded-3xl text-lg font-semibold hover:bg-blue-600 transition-all">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Products
+        const phones = [
+            { id: 1, name: "iPhone 16 Pro Max", brand: "Apple", price: 1199, image: "https://images.unsplash.com/photo-1727800119143-3c3f3f3f3f3f?w=800", rating: 4.9 },
+            { id: 2, name: "Galaxy S25 Ultra", brand: "Samsung", price: 1299, image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=800", rating: 4.8 },
+            { id: 3, name: "Pixel 9 Pro XL", brand: "Google", price: 1099, image: "https://images.unsplash.com/photo-1592899677977-7c10d0a1b5f3?w=800", rating: 4.7 },
+            { id: 4, name: "Xiaomi 14T Pro", brand: "Xiaomi", price: 699, image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800", rating: 4.6 },
+            { id: 5, name: "OnePlus 13", brand: "OnePlus", price: 899, image: "https://images.unsplash.com/photo-1565849904461-612cfa1330b3?w=800", rating: 4.8 },
+            { id: 6, name: "Nothing Phone (3a)", brand: "Nothing", price: 499, image: "https://images.unsplash.com/photo-1580910051074-3b2c3f3f3f3f?w=800", rating: 4.5 }
+        ];
+
+        let cart = [];
+
+        function renderProducts(filteredPhones = phones) {
+            const container = document.getElementById('productGrid');
+            container.innerHTML = '';
+            
+            filteredPhones.forEach(phone => {
+                const card = document.createElement('div');
+                card.className = 'product-card bg-white rounded-3xl overflow-hidden border border-zinc-100';
+                card.innerHTML = `
+                    <div class="h-72 bg-zinc-100 flex items-center justify-center overflow-hidden">
+                        <img src="${phone.image}" alt="${phone.name}" class="h-64 object-contain hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-blue-600 font-medium">${phone.brand}</p>
+                        <h3 class="font-semibold text-lg leading-tight mt-1">${phone.name}</h3>
+                        <p class="text-2xl font-bold mt-3">$${phone.price}</p>
+                        
+                        <button onclick="addToCartFromId(${phone.id})" 
+                                class="mt-6 w-full bg-black text-white py-4 rounded-2xl text-sm font-semibold hover:bg-blue-600 transition-all">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addToCart(phone) {
+            cart.push(phone);
+            updateCartCount();
+            showToast(`${phone.name} added to cart!`);
+        }
+
+        function addToCartFromId(id) {
+            const phone = phones.find(p => p.id === id);
+            if (phone) addToCart(phone);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-20"><p class="text-6xl mb-6">🛍️</p><p>Your cart is empty</p></div>`;
+                document.getElementById('modalCartCount').textContent = 0;
+                document.getElementById('cartTotal').textContent = '$0';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const div = document.createElement('div');
+                div.className = 'flex gap-4 mb-8';
+                div.innerHTML = `
+                    <img src="${item.image}" class="w-20 h-20 object-contain bg-zinc-100 rounded-2xl">
+                    <div class="flex-1">
+                        <h4 class="font-semibold">${item.name}</h4>
+                        <p class="text-sm text-zinc-500">${item.brand}</p>
+                        <p class="font-bold">$${item.price}</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-red-500"><i class="fa-solid fa-trash"></i></button>
+                `;
+                container.appendChild(div);
+            });
+
+            document.getElementById('modalCartCount').textContent = cart.length;
+            document.getElementById('cartTotal').textContent = '$' + total;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+            updateCartCount();
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 right-6 bg-black text-white px-8 py-4 rounded-3xl shadow-2xl z-[200]';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = phones.filter(p => 
+                p.name.toLowerCase().includes(term) || p.brand.toLowerCase().includes(term)
+            );
+            renderProducts(filtered);
+        });
+
+        // Initialize
+        window.onload = () => renderProducts();
+    </script>
+</body>
+</html>
